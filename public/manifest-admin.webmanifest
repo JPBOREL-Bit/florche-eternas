@@ -1,0 +1,16 @@
+{
+  "name": "Florche Admin",
+  "short_name": "Florche Admin",
+  "description": "Panel de pedidos de Florche.Eternas",
+  "start_url": "/admin",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF7F8",
+  "theme_color": "#A23B72",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
