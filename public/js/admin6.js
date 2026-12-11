@@ -10,15 +10,26 @@ FL.views.push = async function viewPush() {
     api('/api/admin/push/status?endpoint=' + encodeURIComponent(sub.endpoint || '')).catch(() => ({ count: 0, subscribed: false })),
   ]);
   if (!keyR) return;
+  const ua = navigator.userAgent || '';
+  const ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   const sup = keyR.supported && ('serviceWorker' in navigator) && ('PushManager' in window);
+  // En iPhone las notificaciones solo funcionan con la app instalada en la pantalla de inicio
+  const iosNeedsInstall = ios && !standalone;
   $('#view').innerHTML = `
     <div class="head"><h2>Notificaciones al celular</h2></div>
     <div class="card">
       <h3 style="margin:0 0 8px">¿Qué son?</h3>
-      <p class="hint">Con las notificaciones push el panel te avisa en la pantalla de tu celular o computadora cada vez que entra un pedido nuevo o una solicitud de mayorista, aunque tengas el panel cerrado. Solo funciona en Android (Chrome) y en computadoras. <b>No funciona en iPhone.</b></p>
+      <p class="hint">Con las notificaciones push el panel te avisa en la pantalla de tu celular o computadora cada vez que entra un pedido nuevo o una solicitud de mayorista, aunque tengas el panel cerrado. Funciona en Android (Chrome), en computadoras y en iPhone (iOS 16.4 o más, con el panel instalado en la pantalla de inicio).</p>
+      ${iosNeedsInstall ? `<div class="cm-note"><b>En iPhone primero instalá el panel:</b><ol style="padding-left:20px;line-height:1.7;margin:6px 0 0">
+          <li>Abrí esta misma página en <b>Safari</b> (no en Chrome).</li>
+          <li>Tocá <b>Compartir</b> y después <b>Agregar a pantalla de inicio</b>.</li>
+          <li>Cerrá Safari y abrí <b>Florche Admin</b> desde el ícono nuevo.</li>
+          <li>Desde ese ícono, volvé a <b>Notificaciones</b> y tocá <b>Activar</b>.</li>
+        </ol><p class="hint" style="margin:6px 0 0">Necesitás iOS 16.4 o más reciente.</p></div>` : ''}
       ${sup
         ? `<div id="pushStatus">${pushStatusHtml(statusR)}</div>`
-        : `<div class="cm-note">Tu navegador no soporta notificaciones push, o el sitio no está en HTTPS. Abrí el panel en Chrome en un Android o en una computadora.</div>`}
+        : (iosNeedsInstall ? '' : `<div class="cm-note">Tu navegador no soporta notificaciones push. ${ios ? 'En iPhone necesitás iOS 16.4 o más reciente.' : 'Abrí el panel en Chrome en un Android o en una computadora.'}</div>`)}
       ${statusR.count > 0 ? `<p class="hint" style="margin-top:8px">Dispositivos activos: <b>${statusR.count}</b></p>` : ''}
       <button class="btn sec" data-push="test" style="margin-top:12px">Probar notificación ahora</button>
     </div>
