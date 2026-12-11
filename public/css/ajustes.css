@@ -21,23 +21,30 @@
 .ck-lead svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .ck-lead b { color: var(--p-dark); }
 
-/* etiquetas sobre la foto del producto */
+/* etiquetas sobre la foto del producto (descuento arriba a la izquierda; destacado abajo, como lo ubica reviews.css) */
 .card .ph .tag-off { position: absolute; top: 8px; left: 8px; background: #fff; color: var(--p-dark); font-size: .72rem; font-weight: 800; padding: 3px 7px; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,.2); z-index: 2; }
 .card .ph .tag-pin { position: absolute; background: var(--p); color: #fff; font-size: .66rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 3px 7px; border-radius: 4px; z-index: 2; }
 
-/* selector de provincia */
+/* selector de provincia con el mismo aspecto que los campos */
 .drawer select { width: 100%; border: 1.5px solid var(--line); border-radius: 10px; padding: 11px 12px; background: #fff; font-size: 16px; color: var(--ink); font-family: var(--display); }
+/* selector de provincia con el mismo aspecto que los campos */
+.drawer select { width: 100%; border: 1.5px solid var(--line); border-radius: 10px; padding: 11px 12px; background: #fff; font-size: 16px; color: var(--ink); font-family: var(--display); }
+.card .ph .tag-off { position: absolute; top: 8px; left: 8px; background: #fff; color: var(--p-dark); font-size: .72rem; font-weight: 800; padding: 3px 7px; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,.2); z-index: 2; }
+.card .ph .tag-pin { position: absolute; background: var(--p); color: #fff; font-size: .66rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 3px 7px; border-radius: 4px; z-index: 2; }
 
-/* encabezado compacto */
+/* encabezado compacto: marca, Ingresar y Carrito en una sola fila */
 .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: nowrap; }
 .brand { min-width: 0; overflow: hidden; }
-.brand span { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.1; font-size: clamp(.95rem, 4.2vw, 1.15rem); max-width: 9.5em; }
+.brand span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hact { display: flex; align-items: center; gap: 6px; flex: none; }
 .acct-btn, .cart-btn { padding: 6px 10px; }
 .acct-btn .lbl, .cart-btn .lbl { white-space: nowrap; }
 @media (max-width: 380px) { .acct-btn .lbl, .cart-btn .lbl { display: none; } }
-@media (max-width: 420px) { .hero { padding-top: 6px; } }
-@media (max-width: 420px) { .hero:not(.with-banner) .hero-in { padding: 0; width: calc(100% - 24px); margin: 0 auto; background: none; box-shadow: none; } }
+
+/* nombre de la tienda: se lee completo en celular (hasta dos líneas) en vez de cortarse */
+.brand span { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.1; font-size: clamp(.95rem, 4.2vw, 1.15rem); max-width: 9.5em; }
+@media (max-width: 420px) { .hero { padding-top: 6px; } .hero .hero-in, .hero:not(.with-banner) .hero-in { padding: 18px 18px 14px; } }
+@media (max-width: 420px) { .hero:not(.with-banner) .hero-in { padding-left: 0; padding-right: 0; width: calc(100% - 24px); margin: 0 auto; background: none; box-shadow: none; } }
 
 /* barra de cambio de precio en lote (panel de productos) */
 .bulkbar { display: grid; gap: 10px; margin-bottom: 12px; }
